@@ -1,0 +1,102 @@
+/* prototype-design tokens
+   The University of Arizona look of templateApp (UITS-Pounce/templateApp), as plain CSS
+   variables for a single-file prototype. Values come from templateApp's plugins/vuetify.js
+   (light theme) and App.vue. Paste the :root block into the prototype's <style>. */
+
+:root {
+  /* ---- BRAND -------------------------------------------------------------
+     Primary: Arizona Red and Arizona Blue. Secondary support them. Accents (Saguaro, Shade,
+     Brick) are for fills, rules and indicators, never text. Rain, Cloud and Caliche are
+     decorative and never carry white text. */
+  --ua-red:            #AB0520;
+  --ua-blue:           #0C234B;
+  --ua-tinta:          #03132E;
+  --ua-azurite:        #1E5288;
+  --ua-arroyo:         #106AB1;
+  --ua-rain:           #81CEEB;
+  --ua-sonoran:        #850000;
+  --ua-bougainvillea:  #C62840;
+  --ua-saguaro:        #7F8B5A;
+  --ua-shade:          #3F7A7A;
+  --ua-brick:          #85372B;
+  --ua-cloud:          #E5EFF7;
+  --ua-caliche:        #F2EFEA;
+
+  /* Light tints for chips, selected rows and tags (step 100 of each ramp) */
+  --ua-red-100:        #EECDD2;
+  --ua-blue-100:       #CED3DB;
+  --ua-azurite-100:    #D2DCE7;
+  --ua-arroyo-100:     #CFE1EF;
+  --ua-saguaro-100:    #E5E8DE;
+  --ua-shade-100:      #D9E4E4;
+  --ua-brick-100:      #E7D7D5;
+  --ua-gray-100:       #F8F9FA;
+  --ua-gray-200:       #E9ECEF;
+  --ua-gray-300:       #DEE2E6;
+
+  /* ---- ROLES -------------------------------------------------------------
+     Reach for these in components, not the brand names above. */
+  --color-marcomm-bar:    #0C234B;   /* the strip at the very top */
+  --color-primary:        #0C234B;   /* primary buttons and fills */
+  --color-primary-hover:  #07152D;
+  --color-secondary:      #AB0520;   /* secondary buttons, the active tab underline */
+  --color-accent-text:    #1E5288;   /* links, icons, focus rings, selected text */
+  --color-background:     #F5F7F9;   /* the page behind the cards */
+  --color-surface:        #FFFFFF;   /* cards, app bar, menu */
+  --color-surface-lowered:#EBEDEF;   /* wells, table headers, tracks */
+  --color-text:           #343A40;
+  --color-text-muted:     rgba(52, 58, 64, 0.70);
+  --color-text-faint:     rgba(52, 58, 64, 0.50);
+  --color-border:         rgba(52, 58, 64, 0.16);   /* rules, field outlines, the app bar foot */
+  --color-success:        #1B7627;
+  --color-info:           #106AB1;
+  --color-warning:        #85372B;
+  --color-error:          #850000;
+
+  /* ---- TYPE --------------------------------------------------------------
+     Proxima Nova (Adobe Fonts kit sgx0zzg) for everything; Source Serif 4 for page, card and
+     dialog titles only. */
+  --font-body: proxima-nova, calibri, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-title: "Source Serif 4", Georgia, serif;
+
+  /* ---- SHAPE -------------------------------------------------------------
+     Buttons and fields 8px, cards and menus 12px, dialogs 20px. No pill buttons. */
+  --radius-control: 8px;
+  --radius-card:    12px;
+  --radius-dialog:  20px;
+
+  /* Soft two-layer shadows, never a hard Material shadow */
+  --shadow-raised: 0 1px 3px rgba(33, 37, 41, 0.12), 0 2px 4px rgba(33, 37, 41, 0.08);
+  --shadow-card:   0 2px 8px rgba(33, 37, 41, 0.12), 0 4px 16px rgba(33, 37, 41, 0.08);
+  --shadow-popout: 0 5px 20px rgba(33, 37, 41, 0.12), 0 10px 40px rgba(33, 37, 41, 0.08);
+
+  /* ---- LAYOUT ------------------------------------------------------------ */
+  --app-gutter: 16px;          /* 24px from 600px wide up */
+  --marcomm-height: 53px;
+  --app-bar-height: 90px;      /* 70px on a phone */
+  --rail-width: 56px;
+  --menu-width: 280px;
+}
+
+@media (min-width: 600px) {
+  :root { --app-gutter: 24px; }
+}
+
+/* ---- TYPE SCALE ----------------------------------------------------------
+   Material 3 sizes, as Vuetify 4 sets them: size / line height, weight. */
+.text-headline-large { font-size: 32px; line-height: 40px; font-weight: 400; }
+.text-headline-small { font-size: 24px; line-height: 32px; font-weight: 400; }
+.text-title-large    { font-size: 22px; line-height: 28px; font-weight: 400; }
+.text-title-medium   { font-size: 16px; line-height: 24px; font-weight: 500; }
+.text-body-large     { font-size: 16px; line-height: 24px; font-weight: 400; }
+.text-body-medium    { font-size: 14px; line-height: 20px; font-weight: 400; }
+.text-body-small     { font-size: 12px; line-height: 16px; font-weight: 400; }
+.text-label-large    { font-size: 14px; line-height: 20px; font-weight: 500; }
+
+/* Page, card and dialog titles: the serif at 600, softened to 85% */
+.page-title {
+  font-family: var(--font-title);
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  color: rgba(52, 58, 64, 0.85);
+}

@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App Name</title>
+
+<!-- FONTS: Proxima Nova (Adobe Fonts), Source Serif 4 for titles. ICONS: Material Design Icons. -->
+<link rel="stylesheet" href="https://use.typekit.net/sgx0zzg.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@mdi/font@7.4.47/css/materialdesignicons.min.css">
+
+<style>
+/* ---- TOKENS (from reference/tokens.css) ------------------------------------------------ */
+:root {
+  --ua-red: #AB0520; --ua-blue: #0C234B; --ua-azurite: #1E5288; --ua-arroyo: #106AB1;
+  --ua-azurite-100: #D2DCE7; --ua-gray-200: #E9ECEF;
+  --color-marcomm-bar: #0C234B; --color-primary: #0C234B; --color-primary-hover: #07152D;
+  --color-secondary: #AB0520; --color-accent-text: #1E5288;
+  --color-background: #F5F7F9; --color-surface: #FFFFFF; --color-surface-lowered: #EBEDEF;
+  --color-text: #343A40; --color-text-muted: rgba(52,58,64,.70); --color-border: rgba(52,58,64,.16);
+  --color-success: #1B7627; --color-info: #106AB1; --color-warning: #85372B; --color-error: #850000;
+  --font-body: proxima-nova, calibri, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-title: "Source Serif 4", Georgia, serif;
+  --radius-control: 8px; --radius-card: 12px; --radius-dialog: 20px;
+  --shadow-card: 0 2px 8px rgba(33,37,41,.12), 0 4px 16px rgba(33,37,41,.08);
+  --shadow-popout: 0 5px 20px rgba(33,37,41,.12), 0 10px 40px rgba(33,37,41,.08);
+  --app-gutter: 16px; --marcomm-height: 53px; --app-bar-height: 70px;
+  --rail-width: 56px; --menu-width: 280px;
+}
+@media (min-width: 600px) { :root { --app-gutter: 24px; --app-bar-height: 90px; } }
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  font-family: var(--font-body);
+  font-size: 14px; line-height: 20px;
+  color: var(--color-text);
+  background: var(--color-background);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--color-accent-text); }
+:focus-visible { outline: 2px solid var(--color-accent-text); outline-offset: 2px; }
+.mdi::before { font-size: 24px; line-height: 1; }
+
+/* ---- UA MARCOMM BAR ---------------------------------------------------------------------
+   UA Blue strip with the white wordmark, on the gutter. Always the first thing on the page. */
+.marcomm-bar {
+  height: var(--marcomm-height);
+  background: var(--color-marcomm-bar);
+  display: flex; align-items: center;
+  padding-left: var(--app-gutter);
+}
+.marcomm-bar img { width: 266px; height: 20px; display: block; }
+@media (max-width: 599px) { .marcomm-bar img { width: 200px; height: 15px; } }
+
+/* ---- APPLICATION BAR --------------------------------------------------------------------
+   White, with a 2px rule along its foot. Block A, then the app name as a serif headline and
+   the breadcrumb under it. Actions sit at the right. */
+.app-bar {
+  height: var(--app-bar-height);
+  background: var(--color-surface);
+  box-shadow: inset 0 -2px 0 var(--color-border);
+  display: flex; align-items: center; gap: 12px;
+  padding: 0 var(--app-gutter);
+  position: relative; z-index: 3;
+}
+.app-bar .block-a { height: 50px; display: block; position: relative; top: 1.8px; }
+.app-bar .titles { min-width: 0; flex: 1; }
+.app-bar .app-title {
+  font-family: var(--font-title); font-weight: 600; letter-spacing: -0.005em;
+  color: rgba(52,58,64,.85);
+  font-size: 32px; line-height: 40px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.app-bar .crumbs { color: var(--color-text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.app-bar .crumbs a { color: inherit; text-decoration: none; }
+.app-bar .crumbs a:hover { text-decoration: underline; }
+.app-bar .actions { display: flex; align-items: center; gap: 8px; }
+.hamburger { display: none; }
+@media (max-width: 599px) {
+  .app-bar .block-a { height: 26px; top: 0; }
+  .app-bar .app-title { font-size: 22px; line-height: 28px; }
+  .hamburger { display: inline-flex; margin-left: -12px; }
+}
+
+/* Round icon buttons (bell, profile, hamburger) */
+.icon-btn {
+  width: 40px; height: 40px; border-radius: 50%;
+  border: 0; background: transparent; color: var(--color-text);
+  display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+}
+.icon-btn:hover { background: rgba(52,58,64,.06); }
+.avatar {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--ua-azurite-100); color: var(--color-accent-text);
+  display: inline-flex; align-items: center; justify-content: center; font-weight: 700;
+}
+
+/* ---- MAIN MENU (only with more than one view) -------------------------------------------
+   A rail of icons down the left that widens over the page on hover or focus. On a phone it
+   hides and the hamburger opens it over the page. Every item has an icon. */
+.layout { display: flex; min-height: calc(100vh - var(--marcomm-height) - var(--app-bar-height)); }
+.menu {
+  width: var(--rail-width); flex: none; position: relative; z-index: 2;
+}
+.menu nav {
+  position: absolute; inset: 0 auto 0 0;
+  width: var(--rail-width); overflow: hidden;
+  background: var(--color-surface);
+  box-shadow: inset -2px 0 0 var(--color-border);
+  padding: 8px;
+  transition: width .2s ease, box-shadow .2s ease;
+}
+.menu nav:hover, .menu nav:focus-within {
+  width: var(--menu-width);
+  box-shadow: inset -2px 0 0 var(--color-border), var(--shadow-popout);
+}
+.menu a {
+  display: flex; align-items: center; gap: 24px;
+  height: 40px; padding: 0 8px; margin-bottom: 4px;
+  border-radius: var(--radius-control);
+  color: var(--color-text); text-decoration: none; white-space: nowrap;
+  font-weight: 500;
+}
+.menu a:hover { background: rgba(52,58,64,.06); }
+.menu a.active { background: var(--ua-azurite-100); color: var(--color-accent-text); }
+@media (max-width: 599px) {
+  .menu { width: 0; }
+  .menu nav { position: fixed; top: 0; bottom: 0; width: var(--menu-width); transform: translateX(-100%); transition: transform .2s ease; z-index: 10; }
+  .menu.open nav { transform: none; box-shadow: var(--shadow-popout); }
+  .menu.open::after { content: ''; position: fixed; inset: 0; background: rgba(0,0,0,.3); z-index: 9; }
+}
+
+/* ---- PAGE ---------------------------------------------------------------------------- */
+main { flex: 1; min-width: 0; padding: var(--app-gutter); }
+.view { display: none; }
+.view.active { display: block; }
+
+/* Cards: white paper on the grey page, 12px, soft shadow, no border */
+.card {
+  background: var(--color-surface);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: 24px;
+}
+.card-title { font-family: var(--font-title); font-weight: 600; font-size: 22px; line-height: 28px; color: rgba(52,58,64,.85); margin: 0 0 4px; }
+.card-subtitle { color: var(--color-text-muted); margin: 0 0 16px; }
+.grid { display: grid; gap: var(--app-gutter); grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+
+/* Buttons: bold sentence case, 8px, lift on hover. Primary is Arizona Blue, secondary Arizona Red. */
+.btn {
+  font: inherit; font-weight: 700; letter-spacing: 0;
+  height: 36px; padding: 0 16px; border-radius: var(--radius-control);
+  border: 0; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+  transition: transform .15s ease, box-shadow .28s ease, background-color .28s ease;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 4px 10px -4px rgba(0,0,0,.45); }
+.btn .mdi::before { font-size: 18px; }
+.btn-primary { background: var(--color-primary); color: #fff; }
+.btn-primary:hover { background: var(--color-primary-hover); }
+.btn-secondary { background: var(--color-secondary); color: #fff; }
+.btn-outlined { background: transparent; color: var(--color-accent-text); box-shadow: inset 0 0 0 1px var(--color-accent-text); }
+.btn-text { background: transparent; color: var(--color-accent-text); }
+.btn-text:hover, .btn-outlined:hover { box-shadow: none; background: rgba(30,82,136,.08); }
+
+/* Fields: outlined, 8px */
+.field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 16px; }
+.field label { font-size: 12px; color: var(--color-text-muted); }
+.field input, .field select, .field textarea {
+  font: inherit; color: var(--color-text);
+  padding: 10px 12px; border-radius: var(--radius-control);
+  border: 1px solid rgba(52,58,64,.38); background: var(--color-surface);
+}
+.field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--color-accent-text); box-shadow: inset 0 0 0 1px var(--color-accent-text); }
+
+/* Chips and status */
+.chip { display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 10px; border-radius: 8px; font-size: 12px; font-weight: 600; background: var(--ua-azurite-100); color: var(--color-accent-text); }
+.chip.success { background: #D3E6D5; color: var(--color-success); }
+.chip.warning { background: #E7D7D5; color: var(--color-warning); }
+.chip.error   { background: #F2D4D4; color: var(--color-error); }
+
+/* Tables */
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; font-weight: 600; color: var(--color-text-muted); background: var(--color-surface-lowered); }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--color-border); }
+</style>
+</head>
+<body>
+
+<!-- UA MARCOMM BAR -->
+<div class="marcomm-bar">
+  <img alt="The University of Arizona" src="https://cdn.jsdelivr.net/gh/UITS-Pounce/publicSkills@main/skills/prototype-design/assets/ua_wordmark_line_logo_white_rgb.min.svg">
+</div>
+
+<!-- APPLICATION BAR -->
+<header class="app-bar">
+  <button class="icon-btn hamburger" aria-label="Open menu" onclick="toggleMenu()"><span class="mdi mdi-menu"></span></button>
+  <a href="#home" aria-label="Home">
+    <img class="block-a" alt="The University of Arizona Block A" src="https://cdn.jsdelivr.net/gh/UITS-Pounce/publicSkills@main/skills/prototype-design/assets/BlockA_w_line.png">
+  </a>
+  <div class="titles">
+    <div class="app-title">App Name</div>
+    <div class="crumbs text-body-medium"><a href="#home">Home</a><span id="crumb"></span></div>
+  </div>
+  <div class="actions">
+    <button class="icon-btn" aria-label="Notifications"><span class="mdi mdi-bell-outline"></span></button>
+    <span class="avatar" aria-label="Signed in as Wilbur Wildcat">WW</span>
+  </div>
+</header>
+
+<div class="layout">
+
+  <!-- MAIN MENU -- leave out entirely for a one-view app -->
+  <div class="menu" id="menu" onclick="if (event.target === this) toggleMenu(false)">
+    <nav aria-label="Main menu">
+      <a href="#home" data-view="home"><span class="mdi mdi-home"></span>Home</a>
+      <a href="#requests" data-view="requests"><span class="mdi mdi-clipboard-text-outline"></span>Requests</a>
+      <a href="#reports" data-view="reports"><span class="mdi mdi-chart-box-outline"></span>Reports</a>
+    </nav>
+  </div>
+
+  <!-- PAGE -->
+  <main>
+    <section class="view" id="view-home" data-title="">
+      <div class="grid">
+        <div class="card">
+          <h2 class="card-title">Welcome</h2>
+          <p class="card-subtitle">One card per job on the page.</p>
+          <button class="btn btn-primary"><span class="mdi mdi-plus"></span>New request</button>
+          <button class="btn btn-text">Learn more</button>
+        </div>
+      </div>
+    </section>
+    <section class="view" id="view-requests" data-title="Requests"></section>
+    <section class="view" id="view-reports" data-title="Reports"></section>
+  </main>
+</div>
+
+<script>
+// One page, several views, switched in memory. Links say href="#name" and are caught here, never
+// followed: in the studio's sandbox a followed #link loads the studio's own address into the
+// frame. Don't read or set location.hash either. The breadcrumb names the view.
+function showView(name) {
+  const view = document.getElementById('view-' + name) || document.getElementById('view-home')
+  document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v === view))
+  document.querySelectorAll('.menu a').forEach(a => a.classList.toggle('active', a.dataset.view === view.id.slice(5)))
+  const title = view.dataset.title
+  document.getElementById('crumb').textContent = title ? ' / ' + title : ''
+  toggleMenu(false)
+}
+
+// The phone menu opens over the page
+function toggleMenu(open) {
+  const menu = document.getElementById('menu')
+  menu.classList.toggle('open', open ?? !menu.classList.contains('open'))
+}
+
+document.addEventListener('click', (event) => {
+  const link = event.target.closest('a[href^="#"]')
+  if (!link) return
+  event.preventDefault()
+  showView(link.getAttribute('href').slice(1))
+})
+showView('home')
+</script>
+</body>
+</html>
